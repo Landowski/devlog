@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Devlog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Devlog início"><span class="brand-mark">D</span><span>Dev<span class="brand-light">log</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▣</span>Projetos <span class="nav-count" id="projectNavCount">0</span></button>
+        <button class="nav-item" data-view="ideas"><span class="nav-icon">✧</span>Ideias</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Configurações</button>
+      </nav>
+      <div class="side-label project-label">SEUS PROJETOS <button class="tiny-add" id="sideAddProject" title="Novo projeto">＋</button></div>
+      <div class="sidebar-projects" id="sidebarProjects"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Dados salvos neste navegador</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs" id="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong>Dashboard</strong></div>
+        <div class="top-actions"><button class="icon-button" id="exportBtn" title="Exportar backup">⇧</button><button class="icon-button" id="importBtn" title="Importar backup">⇩</button><input type="file" id="importFile" accept="application/json" hidden><div class="avatar-user">M</div></div>
+      </header>
+      <section class="page" id="page"></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-layer" id="modalLayer" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
